@@ -3249,7 +3249,7 @@ The following endpoint retrieves the Chain's name from the Chain's ID. (Options 
 
 **Example of request:**
 ```ts
-const response = await fetch("https://api.paraspell.xyz/v2/chains/2090?ecosystem=Polkadot");
+const response = await fetch("https://api.paraspell.xyz/v2/chains/2090?ecosystem=Kusama"); // 2090 is Basilisk, a Kusama parachain
 ```
 
 ### Query list of implemented Chains
