@@ -105,7 +105,7 @@ To keep the program focused on genuine human contributors and reproducible bugs,
   AI-Assisted-By: <tool name(s), e.g. "GitHub Copilot", "ChatGPT"> (or "None" if you didn't use one)
   ```
 - **AI tools are welcome, autonomous agents are not:** using AI tools (Copilot, ChatGPT, Claude, etc.) is fine if you disclose it, understand the resulting code, and can explain and defend it yourself. Autonomous agents that open PRs without a human reviewing and understanding the change are **not eligible**, regardless of disclosure.
-- **Be ready to explain your work:** answer maintainers' review questions specifically and on topic within **5 days**. Without an answer, the reservation expires and the issue reopens for others. Generic, evasive, or off-topic answers get the PR closed and the reservation forfeited.
+- **Be ready to explain your work:** answer maintainers' review questions specifically and on topic within **5 days**. Without an answer, the PR is closed and the issue is reserved for maintainers to fix. Generic, evasive, or off-topic answers get the PR closed and the reservation forfeited.
 - **Extra verification for high-severity fixes:** for 🟠 High fixes, maintainers may ask for a brief live chat or call walkthrough before payout, to confirm that a human authored the change and understands it.
 
 ::: danger
@@ -208,9 +208,11 @@ Reporting or fixing grammar errors in the documentation that don't affect functi
 ::: details Reserving the Issue
 
 - Only issues that maintainers have confirmed with the "Confirmed bug 🪲" label can be reserved.
-- Comment `I would like to reserve this issue.` on the issue. It is assigned to you and reserved for **48 hours**. If no PR is opened by then, the reservation expires.
-- You may reserve **one issue at a time**. Submit or drop your current reservation before reserving another. Issues reserved in violation of this are reassigned.
-- <span id="👥-collaborating-on-existing-issues"></span>Someone already reported it or opened a PR? Comment to express intent and, if allowed, follow the same reservation and PR process. Keep your contribution additive and clearly explained.
+- <span id="👥-collaborating-on-existing-issues"></span>Only the original reporter of an issue can reserve it. Due to time constraints, we're unable to accept reservation requests from contributors who didn't report the issue themselves.
+- Comment `I would like to reserve this issue.` on the issue. It is then assigned to you.
+- You may reserve **one issue at a time**. Submit or drop your current reservation before reserving another. Issues reserved in violation of this are unassigned.
+- Maintainers reserve the right to add the "Will be fixed by maintainers" label to issues that the original reporter doesn't pick up or that need maintainers' attention. Issues with this label can't be reserved.
+- Please stay responsive to maintainers and take care with the quality of your PR. If the PR isn't of good enough quality or you don't respond, maintainers will unreserve the issue and add the "Will be fixed by maintainers" label. PRs without a response are also closed.
 
 :::
 
@@ -282,19 +284,13 @@ Rewards depend on code complexity and quality, as determined by maintainers. The
 <div id="🔁-contributing-to-your-own-report"></div>
 
 ::: details Can I report and fix the same bug?
-Yes! You can both **report and fix** the bug. Once maintainers confirm it with the "Confirmed bug 🪲" label, please reserve it as outlined above before working on the fix.
+Yes! You can both **report and fix** the bug. In fact, only the original reporter can reserve an issue to fix it. Once maintainers confirm it with the "Confirmed bug 🪲" label, please reserve it as outlined above before working on the fix.
 :::
 
 <div id="🤖-can-i-use-ai-tools-to-help-with-my-fix"></div>
 
 ::: details Can I use AI tools to help with my fix?
 Yes, using tools like GitHub Copilot, ChatGPT, or Claude to help you write a fix is fine, as long as you disclose it via the `AI-Assisted-By` commit trailer, understand the code you're submitting, and can explain and defend it during review. Submissions from autonomous agents that open PRs without a human reviewing and understanding the change first are not eligible, and repeated attempts will result in a permanent ban.
-:::
-
-<div id="🕒-what-happens-if-i-reserve-an-issue-but-don-t-submit-a-pr-in-48-hours"></div>
-
-::: details What happens if I reserve an issue but don’t submit a PR in 48 hours?
-The issue becomes **unreserved and open** for others to claim. You may re-reserve it if it's still unassigned.
 :::
 
 <div id="🧾-how-do-you-determine-reward-amounts"></div>
