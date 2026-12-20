@@ -138,7 +138,7 @@ const tx = await Builder()
 ```
 
 ```bash [XCM API]
-curl https://api.paraspell.xyz/v2/chains/Hydration/para-id
+curl http://localhost:3001/v2/chains/Hydration/para-id
 
 # Expected: 2034
 # Actual: 500 Internal Server Error
@@ -159,6 +159,7 @@ A good reproduction:
 
 - **Is complete.** Please replace placeholders such as `LOCATION` and `AMOUNT` with the exact values you used, so that we can run it ourselves. For XCM API calls, include the full URL and any request body. Your own addresses can stay as placeholders unless the bug depends on them.
 - **Uses only public interfaces.** These are the Builder, the XCM API endpoints and the functions described in this documentation.
+- **Runs against a local XCM API instance.** Please test XCM API bugs on your own local instance instead of the public `api.paraspell.xyz`. The public API serves real apps and users, so test traffic there slows it down for everyone. A local instance also shows you the full error in its console, which makes your report more useful. You can set one up by following [Deploy API on your server](/xcm-api/deploy-api-yourself). It listens on port `3001` by default.
 - **Names the version.** For npm packages, include the package name and the exact version you installed, as shown in your lockfile.
 - **Shows the expected and actual result.** Include the full error message or the incorrect value, and describe what you expected instead.
 - **Is minimal.** Leave out anything that isn't needed to trigger the bug.
