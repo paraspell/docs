@@ -27,7 +27,7 @@ packages:
   - id: xcm-playground-🛝
     icon: play
     title: XCM Playground
-    details: A sandbox environment that allows users to test all ParaSpell applications and packages, including the XCM SDK, XCM API, XCM Router, and XCM Analyser.
+    details: A sandbox environment that allows users to test all ParaSpell applications and packages, including the XCM SDK, XCM API, Swap extension, and XCM Analyser.
     link: https://github.com/paraspell/xcm-tools/tree/main/apps/playground
     meta: paraspell/xcm-tools · apps/playground
   - id: paraspell-xcm-tools-landing-page-🛬

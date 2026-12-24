@@ -41,7 +41,7 @@ XCM SDK supports three different JavaScript client providers. It is advised to u
 If you plan to [do Swap XCMs](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#swap), you can install the Swap package, which allows you to do cross-chain swaps on popular Polkadot, Kusama, Paseo, and Westend exchanges. Available in **all** versions of SDK.
 
 > [!IMPORTANT]
-> - ⚠️  **WebAssembly (Wasm) must be enabled in your project** because of the Hydration SDK (One of the exchanges implemented in XCM Router). Wasm can be enabled either through the web application configuration or through the appropriate plugin. 
+> - ⚠️  **WebAssembly (Wasm) must be enabled in your project** because of the Hydration SDK (one of the exchanges implemented in the Swap extension). Wasm can be enabled either through the web application configuration or through the appropriate plugin. 
 >
 > - ⚠️ Additionally, Hydration requires the use of the **augment package** (see: https://github.com/galacticcouncil/sdk/issues/114).
 

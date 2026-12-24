@@ -42,7 +42,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/xcm-analyser", {
 ::: details Errors
 
   - `400`  (Bad request exception) - Returned when no XCM call is provided
-  - `400`  (Bad request exception) - Returned when wrongly formatted location is provided
+  - `400`  (Bad request exception) - Returned when wrongly formatted XCM call is provided
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
 :::

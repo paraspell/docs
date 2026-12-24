@@ -7,8 +7,8 @@ The following query allows you to query the fee from both the Origin and Destina
 
 ```ts
 const fee = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -25,7 +25,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -64,10 +63,10 @@ Asset selection of multiple assets:
 .feeAsset({id: currencyID} | {symbol: currencySymbol} | {location: AssetLocationString | AssetLocationJson})
 .swap({
     currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
-    // exchange: ['AssetHubPolkadotDex'], - Optional parameter - 'HydrationDex' | 'AcalaDex' | 'AssetHubPolkadotDex' | ...
+    // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
     // slippage: 1, - Optional - 1 by default
     // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
-    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmInjectorAddress)
+    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmSenderAddress)
     // onStatusChange: (event) => void - Optional parameter for callback events when sender address is supplied as signer
 })
 ```
@@ -226,12 +225,12 @@ The following query allows you to query the XCM fee from the Origin chain. The q
 
 ```ts
 const fee = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
-          .getOriginXcmFee(/*{disableFallback: true / false}*/)  //Fallback is optional. When fallback is disabled, you only get notified of DryRun error, but no Payment info query fallback is performed. Payment info is still performed if Origin do not support DryRun out of the box.
+          .getOriginXcmFee(/*{disableFallback: true / false}*/)  //Fallback is optional. When fallback is disabled, you only get notified of DryRun error, but no Payment info query fallback is performed. Payment info is still performed if Origin does not support DryRun out of the box.
 ```
 
 **Initial setup:**
@@ -244,7 +243,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -503,7 +501,7 @@ origin - Always present
 :::
 
 ## Asset balance
-You can now query all important information about your XCM call, including fees (if your balance is sufficient to transfer an XCM message) and more. The function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+You can now query all important information about your XCM call, including fees (if your balance is sufficient to transfer an XCM message) and more. The function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 
 ```ts
 //PAPI
@@ -529,7 +527,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount } //Recommended
 {location: AssetLocationJson, amount: amount } //Recommended 
-{location: Override('Custom Location'), amount: amount } //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -565,8 +562,8 @@ Use this query to comprehensively assess whether a message will execute successf
 
 ```ts
 const info = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -582,7 +579,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -836,8 +832,8 @@ You can use the transferable balance to retrieve information on how much of the 
 
 ```ts
 const transferable = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -854,7 +850,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -893,10 +888,10 @@ Asset selection of multiple assets:
 .feeAsset({id: currencyID} | {symbol: currencySymbol} | {location: AssetLocationString | AssetLocationJson})
 .swap({
     currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
-    // exchange: ['AssetHubPolkadotDex'], - Optional parameter - 'HydrationDex' | 'AcalaDex' | 'AssetHubPolkadotDex' | ...
+    // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
     // slippage: 1, - Optional - 1 by default
     // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
-    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmInjectorAddress)
+    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmSenderAddress)
     // onStatusChange: (event) => void - Optional parameter for callback events when sender address is supplied as signer
 })
 ```
@@ -1003,8 +998,8 @@ You can use the minimal transferable balance to retrieve information on the mini
 
 ```ts
 const transferable = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -1021,7 +1016,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -1060,10 +1054,10 @@ Asset selection of multiple assets:
 .feeAsset({id: currencyID} | {symbol: currencySymbol} | {location: AssetLocationString | AssetLocationJson})
 .swap({
     currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
-    // exchange: ['AssetHubPolkadotDex'], - Optional parameter - 'HydrationDex' | 'AcalaDex' | 'AssetHubPolkadotDex' | ...
+    // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
     // slippage: 1, - Optional - 1 by default
     // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
-    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmInjectorAddress)
+    // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmSenderAddress)
     // onStatusChange: (event) => void - Optional parameter for callback events when sender address is supplied as signer
 })
 ```
@@ -1190,8 +1184,8 @@ To retrieve information on whether the selected currency from a specific account
 
 ```ts
 const ed = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -1207,7 +1201,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -1348,8 +1341,8 @@ You can predict the amount to be received on the destination, provided that the 
 
 ```ts
 const transferable = await Builder(/*client | builder_config | ws_url | [ws_url, ws_url,..] - Optional*/)
-          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+          .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+          .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
           .currency(CURRENCY_SPEC) // Refer to currency spec options below
           .recipient(RECIPIENT_ADDRESS)
           .sender(SENDER_ADDRESS)
@@ -1366,7 +1359,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -1489,17 +1481,17 @@ To retrieve the exchange amount you would receive for your desired asset pair, y
 
 ```ts
 const result = await Builder(/*chain api/builder_config/ws_url_string/ws_url_array - optional*/)
-      .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
-      .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types
+      .from(TSubstrateChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
+      .to(TChain) //'AssetHubPolkadot' | 'Hydration' | 'BifrostPolkadot' | 'Polkadot' |  ... https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types
       .currency(CURRENCY_SPEC) // Refer to currency spec options below
       .recipient(RECIPIENT_ADDRESS)
       .sender(SENDER_ADDRESS)
       .swap({
           currencyTo: CURRENCY_SPEC, //Refer to currency spec options above
-          // exchange: ['AssetHubPolkadotDex'], - Optional parameter - 'HydrationDex' | 'AcalaDex' | 'AssetHubPolkadotDex' | ...
+          // exchange: ['AssetHubPolkadot'], - Optional parameter - 'Hydration' | 'Acala' | 'AssetHubPolkadot' | ...
           // slippage: 1, - Optional - 1 by default
           // evmSenderAddress: '0x000', - Optional parameter when origin CHAIN is EVM based (Required with evmSigner)
-          // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmInjectorAddress)
+          // evmSigner: Signer, - Optional parameter when origin CHAIN is EVM based (Required with evmSenderAddress)
           // onStatusChange: (event) => void - Optional parameter for callback events when sender address is supplied as signer
       })
       .getBestAmountOut();
@@ -1518,7 +1510,6 @@ Asset selection by **Location**:
 ```ts
 {location: AssetLocationString, amount: amount /*Use "ALL" to transfer everything*/} //Recommended
 {location: AssetLocationJson, amount: amount /*Use "ALL" to transfer everything*/} //Recommended 
-{location: Override('Custom Location'), amount: amount /*Use "ALL" to transfer everything*/} //Advanced override of asset registry
 ```
 
 Asset selection by **Asset ID**:
@@ -1628,7 +1619,7 @@ const builder = await Builder({
 
 ```json
 {
-  "exchange": "AssetHubPolkadotDex",
+  "exchange": "AssetHubPolkadot",
   "amountOut": "982693"
 }
 ```
@@ -1654,7 +1645,7 @@ const fees = await getParaEthTransferFees(/*client | ws_url | [ws_url, ws_url,..
 ```
 
 ## Query existential deposit
-The latest SDK versions now offer the ability to query the existential deposit on implemented chains using a simple call. The function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The latest SDK versions now offer the ability to query the existential deposit on implemented chains using a simple call. The function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 
 ```ts
 //PAPI

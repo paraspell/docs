@@ -29,14 +29,13 @@ import {
   getNativeAssets,
   getOtherAssets,
   getAllAssetsSymbols,
-  getAssetDecimals,
-  getParaId,
-  getTChain,
   getAssetLocation,
   findAssetInfo,
   findAssetInfoOrThrow
 } from '@paraspell/assets'
-``` 
+```
+
+`getParaId` and `getTChain` aren't part of the standalone package. They come with the XCM SDK, so please import them from the SDK as shown below.
 
 ### Already Using XCM SDK
 
@@ -48,7 +47,7 @@ If you already have the SDK installed, you can directly import the functionality
 <AssetsImportBlock />
 
 ## Query asset paths
-The following query lets you query paths that should be supported for a specific asset related to the origin chain. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The following query lets you query paths that should be supported for a specific asset related to the origin chain. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 
 ::: warning
 This query is only informative. It checks whether the asset is supported on the destination chains, but it does not yet check whether HRMP channels are open between them. To make sure your transfer will succeed, please always verify it with [dry run](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#dry-run) or [dry run preview](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#dry-run-preview).
@@ -63,14 +62,13 @@ getSupportedDestinations(TChain, CURRENCY)
 [
   "Acala",
   "BifrostPolkadot",
-  "ComposableFinance",
   "Hydration",
   "Pendulum"
 ]
 ```
 
 ## Query assets supported between chains
-The following query lets you query assets supported between two selected Parachains. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The following query lets you query assets supported between two selected Parachains. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getSupportedAssets(TChain, TChain)
 ```
@@ -398,7 +396,7 @@ getSupportedAssets(TChain, TChain)
 :::
 
 ## Query fee assets
-This function returns `assets object` from `assets.json` for `particular Parachain` for assets that have a `feeAsset` property. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns `assets object` from `assets.json` for `particular Parachain` for assets that have the `isFeeAsset` property. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getFeeAssets(TChain)
 ```
@@ -433,7 +431,7 @@ getFeeAssets(TChain)
 ```
 
 ## Convert id or symbol to location
-Get the location for an asset id or symbol. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+Get the location for an asset id or symbol. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getAssetLocation(TChain, { symbol: symbol } | { id: assetId })
 ```
@@ -450,7 +448,7 @@ getAssetLocation(TChain, { symbol: symbol } | { id: assetId })
 ```
 
 ## Query assets object
-This function returns `assets object` from `assets.json` for `particular Parachain` including information about `native` and `foreign` assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns `assets object` from `assets.json` for `particular Parachain` including information about `native` and `foreign` assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getAssetsObject(TChain)
 ```
@@ -554,7 +552,7 @@ getAssetsObject(TChain)
 :::
 
 ## Query Relay chain asset symbol
-This function returns the `symbol` of the Relay chain for a particular Parachain. Either `DOT` or `KSM` or `WND` or `PAS`. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns the `symbol` of the Relay chain for a particular Parachain. Either `DOT` or `KSM` or `WND` or `PAS`. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getRelayChainSymbol(TChain)
 ```
@@ -566,7 +564,7 @@ getRelayChainSymbol(TChain)
 ```
 
 ## Query native assets
-This function returns a string array of `native` asset symbols for a particular Parachain. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns an object array of `native` assets for a particular Parachain. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getNativeAssets(TChain)
 ```
@@ -595,7 +593,7 @@ getNativeAssets(TChain)
 ```
 
 ## Query foreign assets
-This function returns an object array of foreign assets for a particular Parachain. Each object has symbol and assetId properties. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns an object array of foreign assets for a particular Parachain. Each object has symbol and assetId properties. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getOtherAssets(TChain)
 ```
@@ -676,7 +674,7 @@ getOtherAssets(TChain)
 :::
 
 ## Query all asset symbols
-This function returns a string array of all asset symbols for a specific Parachain. (Native and foreign assets are merged into a single array). Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+This function returns a string array of all asset symbols for a specific Parachain. (Native and foreign assets are merged into a single array). Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getAllAssetsSymbols(TChain)
 ```
@@ -712,7 +710,7 @@ getAllAssetsSymbols(TChain)
 ```
 
 ## Query asset support
-The function checks if a Parachain supports a particular asset. Returns an asset object or null. `Destination` parameter is optional and should be set to Ethereum when using Snowbridge assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The function checks if a Parachain supports a particular asset. Returns an asset object or null. `Destination` parameter is optional and should be set to Ethereum when using Snowbridge assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 
 ```ts
 findAssetInfo(TChain, CURRENCY, DESTINATION?)
@@ -744,7 +742,7 @@ findAssetInfo(TChain, CURRENCY, DESTINATION?)
 
 
 ## Query asset support II
-The function checks if a Parachain supports a particular asset. Returns an asset object or error. `Destination` parameter is optional and should be set to Ethereum when using Snowbridge assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The function checks if a Parachain supports a particular asset. Returns an asset object or error. `Destination` parameter is optional and should be set to Ethereum when using Snowbridge assets. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 
 ```ts
 findAssetInfoOrThrow(TChain, CURRENCY, DESTINATION?)
@@ -775,7 +773,7 @@ findAssetInfoOrThrow(TChain, CURRENCY, DESTINATION?)
 ```
 
 ## Query Parachain ID
-The function returns a specific Parachain id. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/asset-package.html#import-chains-as-types) types.
+The function returns a specific Parachain id. Function uses [TChain](https://paraspell.github.io/docs/xcm-sdk/send-xcm.html#import-chains-as-types) types.
 ```ts
 getParaId(TChain)
 ```
@@ -789,7 +787,7 @@ getParaId(TChain)
 ## Query Parachain name
 Function to get a specific TChain from a Parachain id. 
 ```ts
-getTChain(paraId: number, ecosystem: 'Polkadot' | 'Kusama' | 'Passeo' | 'Westend' | 'Ethereum') // When Ethereum ecosystem is selected please fill ParachainID as 1 to select Ethereum.
+getTChain(paraId: number, ecosystem: 'Polkadot' | 'Kusama' | 'Paseo' | 'Westend' | 'Ethereum') // When Ethereum ecosystem is selected please fill ParachainID as 1 to select Ethereum.
 ```
 
 **Example output:**

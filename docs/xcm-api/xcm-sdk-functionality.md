@@ -124,7 +124,7 @@ feeAsset: {id: currencyID} | {symbol: currencySymbol} | {location: AssetLocation
 // Used to customize XCM version - Replace "Vx" with V and version number, e.g. "V4"
 xcmVersion: "Vx"
 
-// Used for customizing pallet name - Replace RandomXtokens with Camel case name of the pallet
+// Used for customizing pallet name - Replace RandomXTokens with Camel case name of the pallet
 pallet: 'RandomXTokens',
 
 // Used for customizing pallet method - replace random_function with snake case name of the method
@@ -299,7 +299,7 @@ The API gives the ability to perform Transact, which enables execution of calls 
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
-  - `400`  (Bad request exception) - Returned when body of 'transactOptions' is not a valid
+  - `400`  (Bad request exception) - Returned when body of 'transactOptions' is not valid
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -415,7 +415,7 @@ This feature allows you to send Swap XCMs, meaning you send one currency and rec
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
-  - `400`  (Bad request exception) - Returned when body of 'swapOptions' is not a valid
+  - `400`  (Bad request exception) - Returned when body of 'swapOptions' is not valid
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -651,17 +651,23 @@ const response = await fetch("https://api.paraspell.xyz/v2/evm-x-transfer", {
 **Example implementation:**
 ```ts
  import {
+    createPublicClient,
     createWalletClient,
     custom,
+    http,
     parseTransaction,
     type Hex,
     type WalletClient,
   } from 'viem';
-  import { mainnet, darwinia } from 'viem/chains';
+  import { darwinia } from 'viem/chains';
 
   const walletClient: WalletClient = createWalletClient({
-    chain: darwinia, 
+    chain: darwinia,
     transport: custom(window.ethereum),
+  });
+  const publicClient = createPublicClient({
+    chain: darwinia,
+    transport: http(),
   });
   const [account] = await walletClient.requestAddresses();
 
@@ -695,7 +701,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/evm-x-transfer", {
   // Send with the explicit values
   const txHash = await walletClient.sendTransaction({
     account,
-    chain,
+    chain: darwinia,
     to: parsed.to ?? undefined,
     data: parsed.data,
     value: parsed.value,
@@ -1171,9 +1177,9 @@ const response = await fetch("https://api.paraspell.xyz/v2/x-transfer-batch", {
 	"transfers": [
 		{
 			"from": "Kusama",
-			"to": "Moonriver",
+			"to": "AssetHubKusama",
 			"currency": { "symbol": "KSM", "amount": "1" },
-			"recipient": "0x939229F9c6E2b97589c4a5A0B3Eb8664FFc00502"
+			"recipient": "bXgnPigqWnUTb9PxgCvnt61bsQoRQFnzLYYyRPV1bvB6DLu87"
 		},
 		{
 			"from": "Kusama",
@@ -1381,7 +1387,7 @@ const response = await fetch("https://api.paraspell.xyz/v2/x-transfer", {
 
 ## Localhost testing setup II
 
-API allows you to use pre-derived accounts for testing (as sender or receiver address). For example, Alice, Bob, Charlie, Alith, Balthathar and others.
+API allows you to use pre-derived accounts for testing (as sender or receiver address). For example, Alice, Bob, Charlie, Alith, Baltathar and others.
 
 **Endpoint**: `POST /v2/sign-and-submit`
 
@@ -1443,8 +1449,8 @@ const response = await fetch("https://api.paraspell.xyz/v2/sign-and-submit", {
         'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-        sender: "//Alice", //You can use pre-derived accounts - //Alice, //Bob... //Alith, //Balthathar...
-        recipient: "0x1501C1413e4178c38567Ada8945A80351F7B8496", //You can also use pre-derived accounts here - //Alice, //Bob... //Alith, //Balthathar...
+        sender: "//Alice", //You can use pre-derived accounts - //Alice, //Bob... //Alith, //Baltathar...
+        recipient: "0x1501C1413e4178c38567Ada8945A80351F7B8496", //You can also use pre-derived accounts here - //Alice, //Bob... //Alith, //Baltathar...
         from: "Hydration",
         to: "Mythos",
         currency: {
@@ -2411,22 +2417,9 @@ The following endpoint gives you the best amount out for a specific DEX. Only wo
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
-  - `400`  (Bad request exception) - Returned when query parameter 'swapOptions' is not a valid
+  - `400`  (Bad request exception) - Returned when query parameter 'swapOptions' is not valid
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
-  :::
-
-  ::: details Notes
-
-This query will calculate the minimal transferable balance using the following formula:
-
-```
-(Origin Balance - if(Balance on destination = 0) then also substract destination Existential deposit - if(Asset=native) then also substract Origin XCM Fees - hop fees (If present) - destination XCM fee) +1
-```
-
-**Beware**: If DryRun fails, the function automatically switches to PaymentInfo for XCM Fees (less accurate), so this function should only serve for informative purposes (always run DryRun if chains support it to ensure the message will go through). Chains that do not have support for dryrun will return error in this query.
-
-
   :::
 
   ::: details Currency spec options
@@ -3242,14 +3235,14 @@ The following endpoint retrieves the Chain's name from the Chain's ID. (Options 
   ::: details Errors
 
   - `400` (Bad request): When ecosystem is not provided or is not valid.
-  - `404` (Bad request): When a Chain with a specified Chain ID does not exist.
+  - `404` (Not found): When a Chain with a specified Chain ID does not exist.
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
 
 **Example of request:**
 ```ts
-const response = await fetch("https://api.paraspell.xyz/v2/chains/2090?ecosystem=Polkadot");
+const response = await fetch("https://api.paraspell.xyz/v2/chains/2090?ecosystem=Kusama");
 ```
 
 ### Query list of implemented Chains

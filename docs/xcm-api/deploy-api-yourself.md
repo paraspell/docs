@@ -6,7 +6,7 @@ To deploy our API on your server you only need to create a `.env` file and fill 
 >[!IMPORTANT]
 >⚠️ The latest version of the API migrated to Prisma, so to connect to the database, only the `DATABASE_URL` parameter is needed.
 >
->⚠️ Since the migration to Prisma, PostgreSQL is no longer the only database that works. However, the provider needs to be replaced in the `prisma.schema` file.
+>⚠️ Since the migration to Prisma, PostgreSQL is no longer the only database that works. However, the provider needs to be replaced in the `schema.prisma` file.
 >
 >⚠️ Make sure to also test every form before deploying to ensure everything is configured correctly.
 
@@ -90,7 +90,7 @@ Based on the UserID received in the email you can edit the maximum request amoun
 ## Setting up Sentry
 Recently, XCM API introduced the Sentry error tracking service implementation. This guide covers how to use it.
 
-- The first step is to register at this [website](https://sentry.io/lcome/).
+- The first step is to register at this [website](https://sentry.io/welcome/).
 - Create a new project to get the DSN token for the `.env` file used by XCM API.
   
 <img class="img-light" width="291" height="40" alt="Create Project button in Sentry" src="/sentry-create-project-light.png" />

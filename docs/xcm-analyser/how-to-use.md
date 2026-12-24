@@ -44,7 +44,7 @@ import { convertLocationToUrl } from '@paraspell/xcm-analyser';
 const result = convertLocationToUrl(location);
 
 /*
-This should result into:
+This should result in:
 './PalletInstance(50)/GeneralIndex(41)'
 */
 ```
@@ -71,11 +71,11 @@ import { convertLocationToUrlJson } from '@paraspell/xcm-analyser';
       }
     }`*/
 
-const result = convertLocationToUrl(locationJson);
+const result = convertLocationToUrlJson(locationJson);
 
 /*
-This should result into:
-''../../../PalletInstance(50)/GeneralIndex(41)''
+This should result in:
+'../../../PalletInstance(50)/GeneralIndex(41)'
 */
 ```
 
@@ -133,7 +133,7 @@ import { convertXCMToUrls } from '@paraspell/xcm-analyser';
 const urls = convertXCMToUrls(xcmCallArguments);
 
 /*
-This should result into:
+This should result in:
 [
   '../Parachain(2006)',
   './AccountId32(null, accountID)',

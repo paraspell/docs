@@ -5,7 +5,7 @@ const names = [
   'getDefaultPallet',
   'getSupportedPallets',
   'getPalletIndex',
-  'SUPPORTED_PALLETS',
+  'PALLETS',
   'getNativeAssetsPallet',
   'getOtherAssetsPallets'
 ]
