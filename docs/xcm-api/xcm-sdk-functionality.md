@@ -68,6 +68,10 @@ The following endpoint enables the creation of a variety of `Substrate-to-Substr
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -196,6 +200,10 @@ The following endpoint allows the creation of local asset transfers for any chai
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
   - `400`  (Bad request exception) - Returned when query parameter 'keepAlive' does not have valid input
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -300,6 +308,10 @@ The API gives the ability to perform Transact, which enables execution of calls 
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
   - `400`  (Bad request exception) - Returned when body of 'transactOptions' is not valid
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -416,6 +428,10 @@ This feature allows you to send Swap XCMs, meaning you send one currency and rec
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
   - `400`  (Bad request exception) - Returned when body of 'swapOptions' is not valid
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -577,6 +593,12 @@ The following endpoint enables the creation of a variety of `EVM>Substrate` (for
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'from' is not a supported EVM origin (Ethereum or Darwinia)
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -737,6 +759,11 @@ You can determine whether your XCM message will execute successfully or fail wit
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -867,6 +894,11 @@ By using preview with dry-run, you can determine the result of a call using a fi
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -1110,6 +1142,8 @@ Query for Snowbridge status.
      - No parameters required
 
    - **Errors**:
+     - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+     - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
      - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
 
@@ -1134,6 +1168,13 @@ XCM API allows you to batch your XCM calls and send multiple at the same time vi
   ::: details Errors
 
   - `400`  (Bad request exception) - Returned when query parameter 'transfers' is expected but not provided
+  - `400`  (Bad request exception) - Returned when the 'transfers' array is empty
+  - `400`  (Bad request exception) - Returned when transfers in the batch do not share the same 'from' chain
+  - `400`  (Bad request exception) - Returned when one of the transfers is not valid (the same rules as in x-transfer apply)
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example 'mode' is not BATCH or BATCH_ALL)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -1208,6 +1249,9 @@ API features the ability to add a custom chain and/or custom assets simply by ad
   ::: details Errors
 
   - Inherited from concrete endpoint
+  - `400`  (Bad request exception) - Returned when 'customChains' or 'customAssets' do not follow the expected format (for example a chain without any 'providers' or an asset without 'decimals')
+  - `400`  (Bad request exception) - Returned when details of a custom chain (such as its native asset symbol, decimals or existential deposit) are not provided and cannot be fetched from the chain automatically
+  - `500`  (Internal server error) - Returned when a custom asset uses the same location as an asset from the registry without 'forceOverride: true', or when a custom chain uses the name of a built-in chain
     
   :::  
 
@@ -1316,6 +1360,8 @@ API offers enhanced localhost support. You can pass an object called options con
   ::: details Errors
 
   - Inherited from concrete endpoint
+  - `400`  (Bad request exception) - Returned when an 'apiOverrides' endpoint is not a wss:// URL
+  - `400`  (Bad request exception) - Returned when 'development' is set to true but one of the chains used in the transfer has no 'apiOverrides' entry
     
   :::
 
@@ -1400,6 +1446,8 @@ API allows you to use pre-derived accounts for testing (as sender or receiver ad
   ::: details Errors
 
   - Inherited from concrete endpoint
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is not a derivation path (for example //Alice)
+  - `400`  (Bad request exception) - Returned when 'swapOptions' are provided, because swaps do not support pre-derived accounts yet
     
   :::
 
@@ -1496,6 +1544,11 @@ The following endpoint is designed to retrieve your XCM fee at any cost, but fal
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -1630,6 +1683,11 @@ The following queries allow you to query XCM fee from the origin chain. The quer
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -1752,6 +1810,11 @@ To comprehensively assess whether a message will execute successfully without fa
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -1877,6 +1940,11 @@ To retrieve information on how much of the selected currency can be transferred 
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -2015,6 +2083,11 @@ You can use the minimal transferable balance to retrieve the minimum amount of t
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -2172,6 +2245,11 @@ You can predict the amount to be received on destination, granted, that the dest
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -2285,6 +2363,11 @@ To retrieve information on whether the selected currency from a specific account
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is expected but not provided
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -2418,6 +2501,12 @@ The following endpoint gives you the best amount out for a specific DEX. Only wo
   - `400`  (Bad request exception) - Returned when query parameter 'amount' is not a valid amount
   - `400`  (Bad request exception) - Returned when query parameter 'recipient' is not a valid address
   - `400`  (Bad request exception) - Returned when query parameter 'swapOptions' is not valid
+  - `400`  (Bad request exception) - Returned when parameter 'swapOptions' is not provided
+  - `400`  (Bad request exception) - Returned when parameter 'sender' is expected but not provided
+  - `400`  (Bad request exception) - Returned when parameter 'options' is not valid (for example an 'apiOverrides' endpoint that is not a wss:// URL, or development mode without an override for one of the used chains)
+  - `400`  (Bad request exception) - Returned when the transfer cannot be built for the given parameters (for example the amount is too low to cover the fees or the bridge is currently halted). The response message explains the reason
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
     
   :::
@@ -2523,6 +2612,10 @@ The following functionality allows you to convert any SS58 address to a Chain-sp
 
   - `400` (Bad request): When a specified Chain does not exist.
   - `400` (Bad request): When a specified Address is not provided.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `400` (Bad request): When a specified Address cannot be converted (for example an EVM address).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2541,6 +2634,8 @@ The following query lists all supported exchange chains.
  **Endpoint**: `GET /v2/swap/exchange-chains`
 
    ::: details Errors
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2564,7 +2659,9 @@ The following endpoint allows you to query the supported assets for the origin c
   ::: details Errors
 
   - `400` (Bad request): When a specified from does not exist.
-  - `400` (Bad request): When a specified exchange is not provided.
+  - `400` (Bad request): When a specified exchange is not a valid exchange chain.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2589,7 +2686,9 @@ The following endpoint allows you to query the supported assets for the destinat
   ::: details Errors
 
   - `400` (Bad request): When a specified to does not exist.
-  - `400` (Bad request): When a specified exchange is not provided.
+  - `400` (Bad request): When a specified exchange is not a valid exchange chain.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2664,6 +2763,11 @@ Asset selection by asset Symbol:
 
   - `400`  (Bad request exception) - Returned when parameter 'chain' is not provided
   - `400`  (Bad request exception) - Returned when body parameter 'currency' is not provided
+  - `400`  (Bad request exception) - Returned when parameter 'chain' is not a valid Chain
+  - `400`  (Bad request exception) - Returned when no asset matches the currency on the specified chain
+  - `400`  (Bad request exception) - Returned when the currency matches more than one asset (please use a more specific currency, for example a location)
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2729,6 +2833,11 @@ Asset selection by asset Symbol:
 
   - `400`  (Bad request exception) - Returned when parameter 'chain' is not provided
   - `400`  (Bad request exception) - Returned when body parameter 'currency' is not provided
+  - `400`  (Bad request exception) - Returned when parameter 'chain' is not a valid Substrate chain
+  - `400`  (Bad request exception) - Returned when no asset matches the currency on the specified chain
+  - `400`  (Bad request exception) - Returned when the currency matches more than one asset (please use a more specific currency, for example a location)
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2763,6 +2872,11 @@ The following endpoint allows you to query the asset balance on a specific chain
 
   - `400`  (Bad request exception) - Returned when parameter 'chain' is not provided
   - `400`  (Bad request exception) - Returned when body parameter 'address' is not provided
+  - `400`  (Bad request exception) - Returned when parameter 'chain' is not a valid Chain
+  - `400`  (Bad request exception) - Returned when no asset matches the currency on the specified chain
+  - `400`  (Bad request exception) - Returned when the currency matches more than one asset (please use a more specific currency, for example a location)
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
     
   :::
@@ -2829,6 +2943,11 @@ The following endpoint allows you to query the existential deposit for currency 
   ::: details Errors
 
   - `400`  (Bad request exception) - Returned when parameter 'chain' is not provided
+  - `400`  (Bad request exception) - Returned when parameter 'chain' is not a valid Chain
+  - `400`  (Bad request exception) - Returned when no asset matches the currency on the specified chain
+  - `400`  (Bad request exception) - Returned when the currency matches more than one asset (please use a more specific currency, for example a location)
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -2893,6 +3012,8 @@ The following endpoint retrieves the fee assets accepted as an XCM fee on a spec
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -2916,6 +3037,8 @@ The following endpoint retrieves all assets on a specific Chain as an object.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -2939,6 +3062,9 @@ The following endpoint retrieves asset location from the asset ID or asset symbo
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Currency matches more than one asset (please use a more specific currency, for example a location).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3007,6 +3133,9 @@ The following endpoint finds out whether the asset is registered on the chain an
   - `400` (Bad request): When a specified Chain does not exist.
   - `400` (Bad request): When a specified Asset does not exist.
   - `400` (Bad request): When a specified Currency does not exist.
+  - `400` (Bad request): When a specified Currency matches more than one asset (please use a more specific currency, for example a location).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3072,6 +3201,8 @@ The following endpoint returns the Relay chain asset symbol for a specific Chain
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3095,6 +3226,8 @@ The following endpoint returns native assets of a specific Chain.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3118,6 +3251,8 @@ The following endpoint returns foreign assets of a specific Chain.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3141,6 +3276,8 @@ The following endpoint returns all asset symbols for a specific Chain.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3165,6 +3302,9 @@ The following endpoint retrieves assets supported by both chains.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When 'origin' or 'destination' is not provided.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3188,6 +3328,9 @@ The following endpoint retrieves the Chain's WS endpoints.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3211,6 +3354,8 @@ The following endpoint retrieves the Chain's ID from the Chain's name.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3235,7 +3380,9 @@ The following endpoint retrieves the Chain's name from the Chain's ID. (Options 
   ::: details Errors
 
   - `400` (Bad request): When ecosystem is not provided or is not valid.
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
   - `404` (Not found): When a Chain with a specified Chain ID does not exist.
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3252,6 +3399,8 @@ The following endpoint retrieves an array of implemented Chains.
 
    - **Parameters**: None.
    - **Errors**: 
+     - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+     - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
      - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
 
@@ -3288,6 +3437,9 @@ The following endpoint returns the default pallet for a specific Chain.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3311,8 +3463,10 @@ The following endpoint returns the index of a specific cross-chain pallet for a 
 
   ::: details Errors
 
-  - `400`  (Bad request exception) - Returned when path parameter 'chain' is not a valid Chain
-  - `400`  (Bad request exception) - Returned when query parameter 'pallet' is not a valid cross-chain pallet
+  - `400`  (Bad request exception) - Returned when path parameter 'chain' is not a valid Substrate chain
+  - `400`  (Bad request exception) - Returned when query parameter 'pallet' is not provided or is not a valid pallet
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue
 
   :::
@@ -3336,6 +3490,9 @@ The following endpoint returns all XCM Pallets that are supported on a specific 
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3359,6 +3516,9 @@ The following endpoint returns whether the selected Chain has DryRun support.
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3375,6 +3535,8 @@ Returns a JSON array of true EVM-compatible chains (Chains that support only sub
 
   ::: details Errors
 
+  - `403`  (Forbidden) - Returned when header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit)
+  - `429`  (Too many requests) - Returned when the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free)
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3398,6 +3560,9 @@ The following endpoint returns all pallets for local transfers of native assets 
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
@@ -3422,6 +3587,9 @@ The following endpoint returns all pallets for local transfers of foreign assets
   ::: details Errors
 
   - `400` (Bad request): When a specified Chain does not exist.
+  - `400` (Bad request): When a specified Chain is not a Substrate chain (for example Ethereum).
+  - `403` (Forbidden): When header 'X-API-KEY' contains an API key that is not valid (generate a new one or remove the header to use the free rate limit).
+  - `429` (Too many requests): When the limit of requests per minute is exceeded (you can [raise your limit](/xcm-api/upgrade-xcm-request-amount) for free).
   - `500`  (Internal server error) - Returned when an unknown error has occurred. In this case please open an issue.
 
   :::
