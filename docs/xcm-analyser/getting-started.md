@@ -14,7 +14,7 @@ After installing the XCM Analyser package, you can import its functionality in t
 import { convertLocationToUrl } from '@paraspell/xcm-analyser'; //To import conversion from object
 import { convertLocationToUrlJson } from '@paraspell/xcm-analyser'; //To import conversion from JSON
 import { convertXCMToUrls } from '@paraspell/xcm-analyser'; //To import conversion from XCM message
-import * as xcm-analyser from '@paraspell/xcm-analyser'; //To import entire functionality
+import * as xcmAnalyser from '@paraspell/xcm-analyser'; //To import entire functionality
 ```
 
 
